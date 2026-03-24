@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Profile Detection</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+        .container{
+            background:white;
+            width:400px;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+        input[type="number"], select {
+            width:90%;
+            padding:10px;
+            margin:10px 0;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            background:#833ab4;
+            color:white;
+            cursor:pointer;
+            margin:5px;
+        }
+        .result{
+            margin-top:15px;
+            font-weight:bold;
+            font-size:18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fake Profile Detection</h2>
+        <form id="profileForm">
+            <input type="number" name="followers" placeholder="Followers Count" required>
+            <input type="number" name="following" placeholder="Following Count" required>
+            <input type="number" name="posts" placeholder="Number of Posts" required>
+            <select name="verified">
+                <option value="0">Not Verified</option>
+                <option value="1">Verified</option>
+            </select>
+            <br>
+            <button type="button" onclick="detectProfile()">Detect Profile</button>
+            <button type="button" onclick="clearForm()">Reset</button>
+        </form>
+
+        <div id="result" class="result"></div>
+        <p style="margin-top:10px; font-size:12px;">AI Based Social Media Security</p>
+    </div>
+
+    <script>
+        function detectProfile() {
+            const form = document.getElementById('profileForm');
+            const data = new FormData(form);
+            
+            fetch('/detect', {
+                method: 'POST',
+                body: data
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.result;
+            });
+        }
+
+        function clearForm() {
+            document.getElementById('profileForm').reset(); // Clears input fields
+            document.getElementById('result').innerText = ''; // Clears result
+        }
+    </script>
+</body>
+</html>
